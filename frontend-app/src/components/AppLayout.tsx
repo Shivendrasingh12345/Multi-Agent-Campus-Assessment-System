@@ -13,6 +13,9 @@ export const AppLayout: React.FC<{ title: string; children: React.ReactNode }> =
 
   const navItems = [
     { label: "Dashboard", path: homePath },
+    ...(user?.role === "faculty" || user?.role === "admin"
+      ? [{ label: "Question Bank", path: "/faculty/questions" }]
+      : []),
     { label: "My Profile", path: "/profile" },
   ];
 

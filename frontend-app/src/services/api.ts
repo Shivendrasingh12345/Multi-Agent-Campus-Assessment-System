@@ -134,4 +134,27 @@ export const api = {
     }
   ) =>
     request<AssessmentItem>("/api/v1/assessments", { method: "POST", body: JSON.stringify(body) }, token),
+  listQuestions: (token: string, params = "") =>
+    request<any[]>(`/api/v1/questions${params ? `?${params}` : ""}`, {}, token),
+  createQuestion: (token: string, body: Record<string, unknown>) =>
+    request<any>("/api/v1/questions", { method: "POST", body: JSON.stringify(body) }, token),
+  archiveQuestion: (token: string, questionId: number) =>
+    request<any>(`/api/v1/questions/${questionId}`, { method: "DELETE" }, token),
+  startAttempt: (token: string, assessmentId: number) =>
+    request<any>(`/api/v1/assessments/${assessmentId}/start`, { method: "POST" }, token),
+  getAttemptState: (token: string, attemptId: number) =>
+    request<any>(`/api/v1/attempts/${attemptId}`, {}, token),
+  getAttemptQuestions: (token: string, attemptId: number) =>
+    request<any[]>(`/api/v1/attempts/${attemptId}/questions`, {}, token),
+  saveAnswer: (
+    token: string,
+    attemptId: number,
+    questionId: number,
+    body: { answer_text?: string; selected_options?: string[]; is_marked_for_review: boolean; revision: number }
+  ) =>
+    request<any>(`/api/v1/attempts/${attemptId}/answers/${questionId}`, { method: "PUT", body: JSON.stringify(body) }, token),
+  submitAttempt: (token: string, attemptId: number) =>
+    request<any>(`/api/v1/attempts/${attemptId}/submit`, { method: "POST" }, token),
+  listSubmissions: (token: string, assessmentId: number) =>
+    request<any[]>(`/api/v1/assessments/${assessmentId}/submissions`, {}, token),
 };

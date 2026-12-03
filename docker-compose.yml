@@ -31,6 +31,20 @@ services:
       postgres:
         condition: service_healthy
 
+  worker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: campus_assessment_auto_submit_worker
+    command: ["python", "-m", "backend.services.auto_submit_worker"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-campus_user}:${POSTGRES_PASSWORD:-campus_dev_password}@postgres:5432/${POSTGRES_DB:-campus_assessment}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      backend:
+        condition: service_started
+
   frontend:
     build:
       context: ./frontend-app
