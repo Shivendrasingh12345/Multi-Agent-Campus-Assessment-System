@@ -157,4 +157,18 @@ export const api = {
     request<any>(`/api/v1/attempts/${attemptId}/submit`, { method: "POST" }, token),
   listSubmissions: (token: string, assessmentId: number) =>
     request<any[]>(`/api/v1/assessments/${assessmentId}/submissions`, {}, token),
+  generateAIQuestions: (token: string, body: Record<string, unknown>) =>
+    request<any>("/api/v1/ai/questions/generate", { method: "POST", body: JSON.stringify(body) }, token),
+  getAIJobResults: (token: string, jobId: string) =>
+    request<any[]>(`/api/v1/ai/questions/jobs/${jobId}/results`, {}, token),
+  approveAIQuestion: (token: string, questionId: number) =>
+    request<any>(`/api/v1/ai/questions/${questionId}/approve`, { method: "POST" }, token),
+  rejectAIQuestion: (token: string, questionId: number) =>
+    request<any>(`/api/v1/ai/questions/${questionId}/reject`, { method: "POST" }, token),
+  listAIWorkflows: (token: string) => request<any[]>("/api/v1/ai/workflows", {}, token),
+  listStudentResults: (token: string) => request<any[]>("/api/v1/students/results", {}, token),
+  getStudentResultDetail: (token: string, assessmentId: number) =>
+    request<any>(`/api/v1/students/results/${assessmentId}`, {}, token),
+  getStudentFeedback: (token: string, assessmentId: number) =>
+    request<any[]>(`/api/v1/students/results/${assessmentId}/feedback`, {}, token),
 };

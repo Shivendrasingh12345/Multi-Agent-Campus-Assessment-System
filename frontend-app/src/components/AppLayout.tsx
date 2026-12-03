@@ -13,8 +13,12 @@ export const AppLayout: React.FC<{ title: string; children: React.ReactNode }> =
 
   const navItems = [
     { label: "Dashboard", path: homePath },
+    ...(user?.role === "student" ? [{ label: "My Results", path: "/student/results" }] : []),
     ...(user?.role === "faculty" || user?.role === "admin"
-      ? [{ label: "Question Bank", path: "/faculty/questions" }]
+      ? [
+          { label: "Question Bank", path: "/faculty/questions" },
+          { label: "AI Question Generator", path: "/faculty/ai/generator" },
+        ]
       : []),
     { label: "My Profile", path: "/profile" },
   ];
