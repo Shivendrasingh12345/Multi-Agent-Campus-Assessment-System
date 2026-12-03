@@ -17,7 +17,9 @@ from .database.session import check_db_connection, get_db
 from .routes.assessment_routes import router as assessment_router
 from .routes.campus_routes import router as campus_router
 from .routes.v1_academic_routes import router as v1_academic_router
+from .routes.v1_attempt_routes import router as v1_attempt_router
 from .routes.v1_auth_routes import router as v1_auth_router
+from .routes.v1_question_routes import router as v1_question_router
 
 settings = get_settings()
 logger = setup_logging()
@@ -39,9 +41,11 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type", settings.csrf_header_name],
 )
 
-# Phase 1 v1 routes
+# Phase 1 & Phase 2 v1 routes
 app.include_router(v1_auth_router)
 app.include_router(v1_academic_router)
+app.include_router(v1_question_router)
+app.include_router(v1_attempt_router)
 
 # Preserved existing multi-agent routes
 app.include_router(campus_router)
