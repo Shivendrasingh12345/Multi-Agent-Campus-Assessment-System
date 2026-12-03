@@ -5,3 +5,5 @@ __pycache__/
 data/*.db
 reports/*.pdf
 .env
+frontend-app/node_modules/
+frontend-app/dist/
