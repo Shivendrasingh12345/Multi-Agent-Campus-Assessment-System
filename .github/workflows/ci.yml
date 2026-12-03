@@ -1,0 +1,57 @@
+name: Phase 1 CI
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: campus_user
+          POSTGRES_PASSWORD: campus_ci_password
+          POSTGRES_DB: campus_assessment
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Run Alembic migrations & seed
+        env:
+          DATABASE_URL: postgresql+psycopg://campus_user:campus_ci_password@localhost:5432/campus_assessment
+        run: |
+          alembic upgrade head
+          python -m backend.database.seed
+      - name: Run Pytest
+        env:
+          DATABASE_URL: postgresql+psycopg://campus_user:campus_ci_password@localhost:5432/campus_assessment
+        run: pytest -c pytest.ini -v
+
+  frontend-tests-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
