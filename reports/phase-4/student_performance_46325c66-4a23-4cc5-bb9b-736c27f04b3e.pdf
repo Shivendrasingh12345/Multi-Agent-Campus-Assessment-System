@@ -1,0 +1,57 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 941 >>
+stream
+BT
+/F1 10 Tf
+45 760 Td
+15 TL
+(MULTI-AGENT CAMPUS ASSESSMENT SYSTEM - STUDENT PERFORMANCE REPORT) Tj
+T* (====================================================================) Tj
+T* (Report ID: 46325c66-4a23-4cc5-bb9b-736c27f04b3e | Generated: 2026-12-03 17:44 UTC) Tj
+T* (Student: Aarav Sharma \(Demo Student\) | Roll No: CSE2023001) Tj
+T* () Tj
+T* (OVERALL PUBLISHED PERFORMANCE:) Tj
+T* (  Evaluated Assessments: 3) Tj
+T* (  Average Score: 78.33% | Median: 75.0%) Tj
+T* (  Pass Rate: 100.0%) Tj
+T* () Tj
+T* (COMPETENCY SCORES:) Tj
+T* (  - API Design b322: 85.0% \(Advanced, target 80.0%\)) Tj
+T* (  - Distributed Security 675b: Insufficient Evidence \(Insufficient Evidence, target 80.0%\)) Tj
+T* () Tj
+T* (IDENTIFIED SKILL GAPS:) Tj
+T* () Tj
+T* (PERSONALIZED LEARNING RECOMMENDATIONS:) Tj
+T* (- [Critical] Raise API Design b322 score from 0.0% toward target 80.0% on the next) Tj
+T* (approved assessment.) Tj
+T* () Tj
+T* (Page 1 of 1) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1303
+%%EOF

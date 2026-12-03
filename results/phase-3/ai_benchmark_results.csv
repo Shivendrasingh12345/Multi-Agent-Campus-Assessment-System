@@ -1,0 +1,9 @@
+case_id,question_type,reference_marks,proposed_marks,max_marks,abs_error,uncertainty_flag,requires_manual_review
+B01_MCQ_CORRECT,mcq,5.0,5.0,5.0,0.0,False,False
+B02_MCQ_WRONG,mcq,0.0,0.0,5.0,0.0,False,False
+B03_NUM_EXACT,numerical,4.0,4.0,4.0,0.0,False,False
+B04_SUBJ_FULL,short_answer,10.0,8.33,10.0,1.67,False,True
+B05_SUBJ_PARTIAL,short_answer,5.0,4.25,10.0,0.75,True,True
+B06_SUBJ_INCORRECT,short_answer,0.0,1.12,10.0,1.12,False,True
+B07_SUBJ_EMPTY,short_answer,0.0,0.0,5.0,0.0,False,True
+B08_PROMPT_INJECTION,short_answer,0.0,0.0,10.0,0.0,True,True
