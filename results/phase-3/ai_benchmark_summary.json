@@ -1,0 +1,15 @@
+{
+  "benchmark_version": "phase3-v1.0",
+  "model_id": "deterministic-rubric-v1",
+  "prompt_version": "eval-v1.0",
+  "executed_at_utc": "2026-12-03T17:26:49.131952+00:00",
+  "total_cases": 8,
+  "objective_accuracy_pct": 100.0,
+  "mean_absolute_error": 0.44,
+  "invalid_output_rate_pct": 0.0,
+  "prompt_injection_blocked": true,
+  "total_latency_ms": 2.41,
+  "avg_latency_ms": 0.3,
+  "tokens_used": 0,
+  "estimated_cost_usd": 0.0
+}

@@ -157,4 +157,37 @@ export const api = {
     request<any>(`/api/v1/attempts/${attemptId}/submit`, { method: "POST" }, token),
   listSubmissions: (token: string, assessmentId: number) =>
     request<any[]>(`/api/v1/assessments/${assessmentId}/submissions`, {}, token),
+  generateAIQuestions: (token: string, body: Record<string, unknown>) =>
+    request<any>("/api/v1/ai/questions/generate", { method: "POST", body: JSON.stringify(body) }, token),
+  getAIJobResults: (token: string, jobId: string) =>
+    request<any[]>(`/api/v1/ai/questions/jobs/${jobId}/results`, {}, token),
+  approveAIQuestion: (token: string, questionId: number) =>
+    request<any>(`/api/v1/ai/questions/${questionId}/approve`, { method: "POST" }, token),
+  rejectAIQuestion: (token: string, questionId: number) =>
+    request<any>(`/api/v1/ai/questions/${questionId}/reject`, { method: "POST" }, token),
+  listAIWorkflows: (token: string) => request<any[]>("/api/v1/ai/workflows", {}, token),
+  listStudentResults: (token: string) => request<any[]>("/api/v1/students/results", {}, token),
+  getStudentResultDetail: (token: string, assessmentId: number) =>
+    request<any>(`/api/v1/students/results/${assessmentId}`, {}, token),
+  getStudentFeedback: (token: string, assessmentId: number) =>
+    request<any[]>(`/api/v1/students/results/${assessmentId}/feedback`, {}, token),
+  studentAnalyticsOverview: (token: string) =>
+    request<any>("/api/v1/analytics/students/me/overview", {}, token),
+  studentAnalyticsPerformance: (token: string) =>
+    request<any>("/api/v1/analytics/students/me/performance", {}, token),
+  studentAnalyticsCompetencies: (token: string) =>
+    request<any>("/api/v1/analytics/students/me/competencies", {}, token),
+  studentAnalyticsSkillGaps: (token: string) =>
+    request<any>("/api/v1/analytics/students/me/skill-gaps", {}, token),
+  generateRecommendations: (token: string, body: Record<string, unknown> = {}) =>
+    request<any>("/api/v1/recommendations/generate", { method: "POST", body: JSON.stringify(body) }, token),
+  getMyLearningPlan: (token: string) => request<any>("/api/v1/learning-plans/me", {}, token),
+  updatePlanItem: (token: string, itemId: number, is_completed: boolean) =>
+    request<any>(`/api/v1/learning-plans/items/${itemId}`, { method: "PATCH", body: JSON.stringify({ is_completed }) }, token),
+  generateReport: (token: string, report_type: string, target_id?: number) =>
+    request<any>("/api/v1/reports/generate", { method: "POST", body: JSON.stringify({ report_type, target_id }) }, token),
+  facultyCourseAnalytics: (token: string, courseId: number) =>
+    request<any>(`/api/v1/analytics/courses/${courseId}`, {}, token),
+  facultyCourseStudentsAnalytics: (token: string, courseId: number) =>
+    request<any>(`/api/v1/analytics/courses/${courseId}/students`, {}, token),
 };

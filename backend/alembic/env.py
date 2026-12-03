@@ -5,7 +5,7 @@ from sqlalchemy import engine_from_config, pool
 
 from backend.core.config import get_settings
 from backend.database.session import Base
-from backend.models import orm  # noqa: F401 - register models
+from backend.models import ai_orm, analytics_orm, orm  # noqa: F401 - register Phase 1-4 models
 
 config = context.config
 if config.config_file_name is not None:

@@ -1,0 +1,10 @@
+{
+  "benchmark_version": "phase4-v1.0",
+  "executed_at_utc": "2026-12-03T17:44:05.651035+00:00",
+  "weighted_competency_exact_match": true,
+  "skill_gap_exact_match": true,
+  "csv_formula_injection_blocked": true,
+  "pdf_report_size_bytes": 1532,
+  "pdf_generation_ms": 27.05,
+  "total_benchmark_ms": 27.25
+}
