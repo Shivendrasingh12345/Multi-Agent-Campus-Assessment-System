@@ -1,8 +1,8 @@
-name: Phase 1 CI
+name: Campus Assessment CI (Phases 1-4)
 
 on:
   push:
-    branches: [main, "feature/**"]
+    branches: [main, "feature/**", "fix/**"]
   pull_request:
     branches: [main]
 
@@ -19,26 +19,44 @@ jobs:
         ports:
           - 5432:5432
         options: >-
-          --health-cmd pg_isready
+          --health-cmd "pg_isready -U campus_user -d campus_assessment"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      PYTHONPATH: .
+      DATABASE_URL: postgresql+psycopg://campus_user:campus_ci_password@localhost:5432/campus_assessment
+      REDIS_URL: redis://localhost:6379/0
+      AI_PROVIDER: deterministic
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "backend/requirements.txt"
       - name: Install backend dependencies
-        run: pip install -r backend/requirements.txt
-      - name: Run Alembic migrations & seed
-        env:
-          DATABASE_URL: postgresql+psycopg://campus_user:campus_ci_password@localhost:5432/campus_assessment
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+      - name: Verify PostgreSQL driver & FastAPI app imports
+        run: |
+          python -c "import psycopg, python_multipart; from backend.main import app; print('Imports OK:', app.title)"
+      - name: Run Alembic migrations & idempotent seed
         run: |
           alembic upgrade head
           python -m backend.database.seed
-      - name: Run Pytest
-        env:
-          DATABASE_URL: postgresql+psycopg://campus_user:campus_ci_password@localhost:5432/campus_assessment
+          python -m backend.database.seed
+      - name: Run Pytest (Phases 1-4)
         run: pytest -c pytest.ini -v
 
   frontend-tests-and-build:
@@ -47,8 +65,8 @@ jobs:
       run:
         working-directory: frontend-app
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - run: npm install
