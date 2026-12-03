@@ -18,6 +18,7 @@ from .routes.assessment_routes import router as assessment_router
 from .routes.campus_routes import router as campus_router
 from .routes.v1_academic_routes import router as v1_academic_router
 from .routes.v1_ai_routes import router as v1_ai_router
+from .routes.v1_analytics_routes import router as v1_analytics_router
 from .routes.v1_attempt_routes import router as v1_attempt_router
 from .routes.v1_auth_routes import router as v1_auth_router
 from .routes.v1_question_routes import router as v1_question_router
@@ -42,12 +43,13 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type", settings.csrf_header_name],
 )
 
-# Phase 1, Phase 2 & Phase 3 v1 routes
+# Phase 1, Phase 2, Phase 3 & Phase 4 v1 routes
 app.include_router(v1_auth_router)
 app.include_router(v1_academic_router)
 app.include_router(v1_question_router)
 app.include_router(v1_attempt_router)
 app.include_router(v1_ai_router)
+app.include_router(v1_analytics_router)
 
 # Preserved existing multi-agent routes
 app.include_router(campus_router)

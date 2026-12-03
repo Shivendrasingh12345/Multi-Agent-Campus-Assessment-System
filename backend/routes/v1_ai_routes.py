@@ -51,6 +51,7 @@ from ..models.orm import (
     StudentAnswer,
     User,
 )
+from ..services.analytics_service import invalidate_analytics_cache
 
 router = APIRouter(prefix="/api/v1", tags=["Phase 3 AI Multi-Agent Engine"])
 
@@ -705,6 +706,7 @@ def override_evaluation(
         if fb:
             fb.summary = payload.updated_feedback_summary
     db.commit()
+    invalidate_analytics_cache(db)
     return {"id": ev.id, "previous_marks": prev, "final_marks": ev.final_marks, "reason": payload.reason}
 
 
@@ -795,6 +797,7 @@ def publish_evaluation(
     if fb:
         fb.is_published = True
     db.commit()
+    invalidate_analytics_cache(db)
     return {"id": ev.id, "approval_status": ev.approval_status, "is_published": True}
 
 
