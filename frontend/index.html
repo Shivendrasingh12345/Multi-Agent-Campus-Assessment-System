@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Data Entry | Multi-Agent Campus Assessment System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="dashboard.html">Campus<span>AI</span> Assessor</a>
+    <div class="nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a class="active" href="index.html">Campus Data Entry</a>
+      <a href="agents.html">AI Agents</a>
+      <a href="assessment.html">Assessment Results</a>
+      <a href="report.html">Final Report</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div id="formAlert" class="alert"></div>
+    <div class="page-header">
+      <div>
+        <h1>Campus Data Entry</h1>
+        <p class="subtitle">Submit institutional metrics across all 5 domains for multi-agent evaluation.</p>
+      </div>
+      <button type="button" class="btn btn-outline" id="loadSampleBtn">Load Sample Data</button>
+    </div>
+
+    <form id="campusForm" class="grid" style="gap:1.25rem;">
+      <div class="card">
+        <h3>Institution Details</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Campus Name</label><input id="campus_name" required></div>
+          <div class="form-group"><label>Department</label><input id="department" required></div>
+          <div class="form-group"><label>Academic Year</label><input id="academic_year" value="2025-2026" required></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>1. Academic Information (Weight: 25%)</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Pass Percentage (0-100)</label><input id="pass_percentage" type="number" step="0.1" min="0" max="100" required></div>
+          <div class="form-group"><label>Average CGPA (0-10)</label><input id="average_cgpa" type="number" step="0.1" min="0" max="10" required></div>
+          <div class="form-group"><label>Distinction % (0-100)</label><input id="distinction_percentage" type="number" step="0.1" min="0" max="100" required></div>
+          <div class="form-group"><label>Attendance Rate (0-100)</label><input id="attendance_rate" type="number" step="0.1" min="0" max="100" required></div>
+          <div class="form-group"><label>Research Publications</label><input id="research_publications" type="number" min="0" required></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2. Faculty Information (Weight: 20%)</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>PhD Faculty % (0-100)</label><input id="phd_percentage" type="number" step="0.1" min="0" max="100" required></div>
+          <div class="form-group"><label>Avg Experience (Years)</label><input id="avg_experience_years" type="number" step="0.1" min="0" max="50" required></div>
+          <div class="form-group"><label>Student Feedback (0-5)</label><input id="student_feedback_score" type="number" step="0.1" min="0" max="5" required></div>
+          <div class="form-group"><label>Student-Faculty Ratio</label><input id="student_faculty_ratio" type="number" step="0.1" min="1" max="200" required></div>
+          <div class="form-group"><label>FDP Participation % (0-100)</label><input id="fdp_participation_rate" type="number" step="0.1" min="0" max="100" required></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3. Infrastructure Information (Weight: 20%)</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Classroom Quality (0-100)</label><input id="classroom_quality" type="number" step="0.1" min="0" max="100" required></div>
+          <div class="form-group"><label>Lab Modernization (0-100)</label><input id="lab_modernization" type="number" step="0.1" min="0" max="100" required></div>
+          <div class="form-group"><label>Library Resources (0-100)</label><input id="library_resources" type="number" step="0.1" min="0" max="100" required></div>
+          <div class="form-group"><label>Wi-Fi Reliability (0-100)</label><input id="wifi_reliability" type="number" step="0.1" min="0" max="100" required></div>
+          <div class="form-group"><label>Maintenance Score (0-100)</label><input id="maintenance_score" type="number" step="0.1" min="0" max="100" required></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>4. Student Satisfaction (Weight: 15%)</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Overall Satisfaction (0-5)</label><input id="overall_satisfaction" type="number" step="0.1" min="0" max="5" required></div>
+          <div class="form-group"><label>Extracurricular Score (0-100)</label><input id="extracurricular_score" type="number" step="0.1" min="0" max="100" required></div>
+          <div class="form-group"><label>Support Services (0-100)</label><input id="support_services_score" type="number" step="0.1" min="0" max="100" required></div>
+          <div class="form-group"><label>Grievance Resolution % (0-100)</label><input id="grievance_resolution_rate" type="number" step="0.1" min="0" max="100" required></div>
+        </div>
+        <div class="form-group" style="margin-top:0.8rem;">
+          <label>Common Student Complaints (one per line)</label>
+          <textarea id="common_complaints" rows="3"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>5. Placement Performance (Weight: 20%)</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Placement % (0-100)</label><input id="placement_percentage" type="number" step="0.1" min="0" max="100" required></div>
+          <div class="form-group"><label>Average Package (LPA)</label><input id="average_package_lpa" type="number" step="0.1" min="0" max="200" required></div>
+          <div class="form-group"><label>Highest Package (LPA)</label><input id="highest_package_lpa" type="number" step="0.1" min="0" max="500" required></div>
+          <div class="form-group"><label>Internship Rate % (0-100)</label><input id="internship_rate" type="number" step="0.1" min="0" max="100" required></div>
+          <div class="form-group"><label>Recruiter Count</label><input id="recruiter_count" type="number" min="0" required></div>
+        </div>
+      </div>
+
+      <div>
+        <button type="submit" class="btn btn-primary">Submit &amp; Run Multi-Agent Assessment</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/assessment.js"></script>
+</body>
+</html>

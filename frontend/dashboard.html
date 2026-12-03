@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Multi-Agent Campus Assessment System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="dashboard.html">Campus<span>AI</span> Assessor</a>
+    <div class="nav-links">
+      <a class="active" href="dashboard.html">Dashboard</a>
+      <a href="index.html">Campus Data Entry</a>
+      <a href="agents.html">AI Agents</a>
+      <a href="assessment.html">Assessment Results</a>
+      <a href="report.html">Final Report</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div id="dashAlert" class="alert"></div>
+    <div class="page-header">
+      <div>
+        <h1>Campus Assessment Dashboard</h1>
+        <p class="subtitle" id="campusMeta">Loading latest campus evaluation...</p>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <button class="btn btn-primary" id="quickRunBtn">Run Multi-Agent Assessment</button>
+        <a class="btn btn-outline" href="index.html">Enter New Data</a>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom:1.25rem;">
+      <div class="card">
+        <h3>Overall Campus Score</h3>
+        <div class="kpi-value" id="overallScore">--</div>
+        <span id="statusBadge" class="badge">Pending</span>
+        <p class="subtitle" style="margin-top:0.75rem;" id="formulaText"></p>
+      </div>
+      <div class="card">
+        <h3>Domain Scores (Weighted)</h3>
+        <div class="grid grid-5" style="margin-top:0.6rem;">
+          <div><span class="subtitle">Academic (25%)</span><div class="kpi-value" style="font-size:1.5rem;" id="scoreAcademic">--</div></div>
+          <div><span class="subtitle">Faculty (20%)</span><div class="kpi-value" style="font-size:1.5rem;" id="scoreFaculty">--</div></div>
+          <div><span class="subtitle">Infra (20%)</span><div class="kpi-value" style="font-size:1.5rem;" id="scoreInfra">--</div></div>
+          <div><span class="subtitle">Student (15%)</span><div class="kpi-value" style="font-size:1.5rem;" id="scoreStudent">--</div></div>
+          <div><span class="subtitle">Placement (20%)</span><div class="kpi-value" style="font-size:1.5rem;" id="scorePlacement">--</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom:1.25rem;">
+      <div class="card">
+        <h3>Domain Performance Breakdown</h3>
+        <div class="chart-wrap"><canvas id="domainBarChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Campus Capability Radar</h3>
+        <div class="chart-wrap"><canvas id="domainRadarChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Recent Assessment History</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Run ID</th><th>Campus / Department</th><th>Overall Score</th><th>Status</th><th>Timestamp</th></tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr><td colspan="5">Loading history...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

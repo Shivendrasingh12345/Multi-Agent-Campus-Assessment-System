@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assessment Results | Multi-Agent Campus Assessment System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="dashboard.html">Campus<span>AI</span> Assessor</a>
+    <div class="nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="index.html">Campus Data Entry</a>
+      <a href="agents.html">AI Agents</a>
+      <a class="active" href="assessment.html">Assessment Results</a>
+      <a href="report.html">Final Report</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div id="resAlert" class="alert"></div>
+    <div class="page-header">
+      <div>
+        <h1>Domain-Wise Assessment Results</h1>
+        <p class="subtitle" id="resMeta">Detailed strengths, weaknesses, problems, and recommendations per agent.</p>
+      </div>
+      <a class="btn btn-primary" href="report.html">View Final Consolidated Report</a>
+    </div>
+    <div class="grid" id="agentReportsContainer"></div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const report = await apiRequest("/api/assessment/latest");
+        document.getElementById("resMeta").textContent = `${report.campus_name} (${report.department}) — Overall: ${report.overall_score}/100 (${report.classification})`;
+        const wrap = document.getElementById("agentReportsContainer");
+        wrap.innerHTML = report.agent_reports.map((a) => `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <h2 style="margin:0;">${a.agent_name}</h2>
+              <span class="badge badge-good">Score: ${a.score}/100 (Weight ${Math.round(a.weight * 100)}% → +${a.weighted_contribution})</span>
+            </div>
+            <p class="subtitle" style="margin:0.5rem 0 1rem;">${a.summary}</p>
+            <div class="grid grid-3">
+              <div><h4>Strengths</h4><ul class="clean-list">${(a.strengths.length ? a.strengths : ['None noted']).map((s) => `<li>${s}</li>`).join("")}</ul></div>
+              <div><h4>Weaknesses &amp; Problems</h4><ul class="clean-list">${([...a.weaknesses, ...a.identified_problems].length ? [...a.weaknesses, ...a.identified_problems] : ['No critical issues']).map((w) => `<li>${w}</li>`).join("")}</ul></div>
+              <div><h4>Recommendations</h4><ul class="clean-list">${a.recommendations.map((r) => `<li>${r}</li>`).join("")}</ul></div>
+            </div>
+          </div>
+        `).join("");
+      } catch (err) {
+        showAlert("resAlert", `${err.message} — Please run an assessment first.`, "error");
+      }
+    });
+  </script>
+</body>
+</html>

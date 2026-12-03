@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Report | Multi-Agent Campus Assessment System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="dashboard.html">Campus<span>AI</span> Assessor</a>
+    <div class="nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="index.html">Campus Data Entry</a>
+      <a href="agents.html">AI Agents</a>
+      <a href="assessment.html">Assessment Results</a>
+      <a class="active" href="report.html">Final Report</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div id="repAlert" class="alert"></div>
+    <div class="page-header">
+      <div>
+        <h1>Final Campus Assessment Report</h1>
+        <p class="subtitle" id="repSub">Consolidated by the Coordinator / Chief Assessment Agent</p>
+      </div>
+      <a class="btn btn-primary" id="downloadPdfBtn" href="/api/assessment/report?format=pdf" target="_blank">Download PDF Report</a>
+    </div>
+
+    <div class="card" style="margin-bottom:1.25rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <h2 id="repCampus">--</h2>
+          <p class="subtitle" id="repSummary"></p>
+        </div>
+        <div style="text-align:right;">
+          <div class="kpi-value" id="repScore">--</div>
+          <span id="repClass" class="badge"></span>
+        </div>
+      </div>
+      <p class="subtitle" style="margin-top:0.8rem;" id="repFormula"></p>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom:1.25rem;">
+      <div class="card"><h3>Campus Strengths</h3><ul class="clean-list" id="repStrengths"></ul></div>
+      <div class="card"><h3>Critical Weaknesses</h3><ul class="clean-list" id="repWeaknesses"></ul></div>
+    </div>
+
+    <div class="card">
+      <h3>Prioritized Recommendations</h3>
+      <table>
+        <thead><tr><th>Priority</th><th>Domain</th><th>Agent</th><th>Recommendation</th></tr></thead>
+        <tbody id="repRecs"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      document.getElementById("downloadPdfBtn").href = `${API_BASE}/api/assessment/report?format=pdf`;
+      try {
+        const r = await apiRequest("/api/assessment/report?format=json");
+        document.getElementById("repCampus").textContent = `${r.campus_name} — ${r.department} (${r.academic_year})`;
+        document.getElementById("repSummary").textContent = r.executive_summary;
+        document.getElementById("repScore").textContent = `${r.overall_score}/100`;
+        const cls = document.getElementById("repClass");
+        cls.textContent = r.classification;
+        cls.className = badgeClass(r.classification);
+        document.getElementById("repFormula").textContent = r.scoring_formula;
+
+        document.getElementById("repStrengths").innerHTML = (r.campus_strengths || []).map((s) => `<li>${s}</li>`).join("");
+        document.getElementById("repWeaknesses").innerHTML = (r.critical_weaknesses || []).map((w) => `<li>${w}</li>`).join("");
+        document.getElementById("repRecs").innerHTML = (r.prioritized_recommendations || []).map((rec) => `
+          <tr>
+            <td><span class="${badgeClass(rec.priority)}">${rec.priority}</span></td>
+            <td>${formatDomainName(rec.domain)}</td>
+            <td>${rec.agent}</td>
+            <td>${rec.recommendation}</td>
+          </tr>
+        `).join("");
+      } catch (err) {
+        showAlert("repAlert", `${err.message}`, "error");
+      }
+    });
+  </script>
+</body>
+</html>

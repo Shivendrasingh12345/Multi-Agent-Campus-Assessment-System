@@ -1,0 +1,43 @@
+{
+  "campus_name": "National Institute of Engineering & Technology",
+  "department": "Computer Science & Engineering",
+  "academic_year": "2025-2026",
+  "academic": {
+    "pass_percentage": 88.5,
+    "average_cgpa": 8.1,
+    "distinction_percentage": 34.0,
+    "attendance_rate": 84.0,
+    "research_publications": 26
+  },
+  "faculty": {
+    "phd_percentage": 68.0,
+    "avg_experience_years": 9.5,
+    "student_feedback_score": 4.2,
+    "student_faculty_ratio": 18.0,
+    "fdp_participation_rate": 72.0
+  },
+  "infrastructure": {
+    "classroom_quality": 82.0,
+    "lab_modernization": 76.0,
+    "library_resources": 85.0,
+    "wifi_reliability": 64.0,
+    "maintenance_score": 74.0
+  },
+  "student_satisfaction": {
+    "overall_satisfaction": 3.9,
+    "extracurricular_score": 78.0,
+    "support_services_score": 72.0,
+    "grievance_resolution_rate": 68.0,
+    "common_complaints": [
+      "Slow Wi-Fi in hostel and lab blocks",
+      "Limited evening lab access before exam weeks"
+    ]
+  },
+  "placement": {
+    "placement_percentage": 81.0,
+    "average_package_lpa": 7.8,
+    "highest_package_lpa": 28.0,
+    "internship_rate": 74.0,
+    "recruiter_count": 42
+  }
+}
