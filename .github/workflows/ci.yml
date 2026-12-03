@@ -1,4 +1,4 @@
-name: Campus Assessment CI (Phases 1-4)
+name: Campus Assessment CI
 
 on:
   push:
@@ -37,6 +37,9 @@ jobs:
       DATABASE_URL: postgresql+psycopg://campus_user:campus_ci_password@localhost:5432/campus_assessment
       REDIS_URL: redis://localhost:6379/0
       AI_PROVIDER: deterministic
+      OPENAI_API_KEY: ""
+      GOOGLE_API_KEY: ""
+      LANGSMITH_TRACING: "false"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
