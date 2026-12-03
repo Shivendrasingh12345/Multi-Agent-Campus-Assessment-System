@@ -45,6 +45,21 @@ class Settings(BaseSettings):
     login_rate_limit_max_attempts: int = 10
     login_rate_limit_window_seconds: int = 300
 
+    # Phase 3 AI Multi-Agent Engine Configuration
+    ai_provider: str = "deterministic"  # deterministic | openai | gemini | ollama
+    ai_model: str = "deterministic-rubric-v1"
+    openai_api_key: str = ""
+    google_api_key: str = ""
+    ollama_base_url: str = "http://localhost:11434"
+    redis_url: str = "redis://localhost:6379/0"
+    ai_max_retries: int = 3
+    ai_request_timeout: int = 30
+    ai_max_concurrent_jobs: int = 5
+    ai_max_questions: int = 20
+    ai_daily_token_limit: int = 250000
+    ai_checkpoint_db: str = str((ROOT_DIR / "data" / "langgraph_checkpoints.db").as_posix())
+    langsmith_tracing: bool = False
+
     @property
     def cors_origins_list(self) -> List[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
