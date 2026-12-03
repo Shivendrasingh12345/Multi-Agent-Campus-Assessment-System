@@ -5,10 +5,12 @@ import { AdminDashboardPage } from "./pages/AdminDashboardPage";
 import { AIQuestionGeneratorPage } from "./pages/AIQuestionGeneratorPage";
 import { ExamAttemptPage } from "./pages/ExamAttemptPage";
 import { FacultyDashboardPage } from "./pages/FacultyDashboardPage";
+import { LearningPlanPage } from "./pages/LearningPlanPage";
 import { LoginPage } from "./pages/LoginPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { QuestionBankPage } from "./pages/QuestionBankPage";
+import { StudentAnalyticsPage } from "./pages/StudentAnalyticsPage";
 import { StudentDashboardPage } from "./pages/StudentDashboardPage";
 import { StudentResultsPage } from "./pages/StudentResultsPage";
 import { SubmissionsPage } from "./pages/SubmissionsPage";
@@ -87,6 +89,22 @@ export const App: React.FC = () => (
       element={
         <ProtectedRoute allowedRoles={["student"]}>
           <StudentResultsPage />
+        </ProtectedRoute>
+      }
+    />
+    <Route
+      path="/student/analytics"
+      element={
+        <ProtectedRoute allowedRoles={["student"]}>
+          <StudentAnalyticsPage />
+        </ProtectedRoute>
+      }
+    />
+    <Route
+      path="/student/learning-plan"
+      element={
+        <ProtectedRoute allowedRoles={["student"]}>
+          <LearningPlanPage />
         </ProtectedRoute>
       }
     />
